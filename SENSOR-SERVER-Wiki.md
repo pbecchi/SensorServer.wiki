@@ -22,13 +22,15 @@ and 1 GPIO (pin 10 in my example) converting the levels to 3v with 2 resistor an
 
 
 >SW Configuration
-Assuming that MINLEVEL is the minimun distance  and MAXLEVEL the maxdistance 
- from sensor to surface. The valve or RELAY connected to outGPIO will be on when level reach MAXLEVEL and will be tourned off when get to MINLEVEL(level are inverted because the sensor measure downword).
+
+Assuming that MINLEVEL is the minimun distance  and MAXLEVEL the maxdistance from sensor to surface. The valve or RELAY connected to outGPIO will be on when level reach MAXLEVEL and will be tourned off when get to MINLEVEL(level are inverted because the sensor measure downword).
+
 *logrule
 - 1 measurement interval,record interval,n.measures,,factor,ip1,ip2,ip3,ip4
 - 2 xx,WiFiSSID,WiFiPASSWORD,nDNSmane
 - 3 type=0,pinin*16+pinout+170,1,name=pool,description=level
 - 4 type=10,,1,outputGPIO=5
+
 >in my example:
 ```sh
 //  ,t_r,t_w,p-ty,n4,pof,ip1,ip2,ip3,ip4,s_w,de_x,nspl,	lat,long,	elev,	pa_el,	pa_az,pa_fact 
