@@ -19,8 +19,7 @@ off and a min level to switch on.
 It is only necessary to connect the Ultrasonic sensor to power (5V)
 and 1 GPIO (pin 10 in my example) converting the levels to 3v with 2 resistor and one zener.
 
-![Skematic](http://safonnikov.name/projects/QuickCopper/shared.php?doc=355770)
-![](//github.com/pbecchi/SensorServer/QuickCopperExport.jpg)
+![](https://github.com/pbecchi/SensorServer/QuickCopperExport.jpg)
 
 
 >SW Configuration
