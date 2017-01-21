@@ -46,9 +46,9 @@ To control a local GPIO:
 if(val("level")>MAXLEVEL&&d5==0)d5=1; else if(val("level")<MINLEVEL&&d5==1)d5=0; 
 ```
 
-To control a OpenSprinkler valve:
+To control a OpenSprinkler( address 192.168.1.23 valve n.=sid ):
 ```sh
-if(val("level")>MAXLEVEL&&d5==0)d5=1; else if(val("level")<MINLEVEL&&d5==1)d5=0; 
+if(val("level")>MAXLEVEL&&d5==0)apicom(23,"/cm","&sid",sid,"&en=1&t=3600"); else if(val("level")<MINLEVEL&&d5==1)apicom(23,"/cm","&sid",sid,"&en=0"); 
 ```
 
 ### Sensor Server for ET0 computations
@@ -63,7 +63,7 @@ if(val("level")>MAXLEVEL&&d5==0)d5=1; else if(val("level")<MINLEVEL&&d5==1)d5=0;
 
 You need to measure the electrical power produced by the solar panel . 
 It can be done with a simple resistor measuring the voltage drop or with a current sensor like an ACS712ELC .
-
+![](github.com/pbecchi/SensorServer/QuickCopperExport.jpg)
 Configuration input
  Assume that we use the above  small Solar panel and a we measure the voltage drop with a divider 15 ohm and a shunt 15 ohm resistors (make sure to adjust resistor to get 1V full scale reading) connected to A0 . Reading will be done every 60 sec and total current will be recorded, been solarradiation proportional to the current.
 In addition if available Solarradiation is read from a Weather Underground station(logrules line 4). Hourly ET0 is computed from both sources (line 4 and 5). Factor need to be defined for calibration of the solar panel and can be done equating solarradiation coming from WU.
@@ -76,7 +76,7 @@ In addition if available Solarradiation is read from a Weather Underground stati
 - 4 //type=3,,2,name=WUstation,par.description=local_epoch,solarradiation
 - 5 type=20,16,1,Sensor,solarradiation
 - 6 type=4,0,3,ET0,fromWU,,total
-- 
+
 in my example:
 ```sd
 //  ,t_r,t_w,p-ty	,n4	,pof,ip1,ip2,ip3,ip4,s_w,de_x,nspl,	lat,	long,	elev,	pa_el,	pa_az,pa_fact 
