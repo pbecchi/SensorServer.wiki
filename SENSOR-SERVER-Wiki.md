@@ -45,9 +45,9 @@ To control a local GPIO:
 if(val("level")>MAXLEVEL&&d5==0)d5=1; else if(val("level")<MINLEVEL&&d5==1)d5=0; 
 ```
 
-To control a OpenSprinkler( address 192.168.1.23 valve n.=sid ):
+To control a OpenSprinkler( address 192.168.1.11 valve n.=5,max level=800,min level=400 ):
 ```sh
-if(val("level")>MAXLEVEL&&d5==0)apicom(23,"/cm","&sid",sid,"&en=1&t=3600"); else if(val("level")<MINLEVEL&&d5==1)apicom(23,"/cm","&sid",sid,"&en=0"); 
+if(gval("wlev")>800&&b==0){apicom(11,"/cm","&sid=",5,"&en=1&t=3600");b=1;} else { if(gval("wlev")<400&&b==1){apicom(11,"/cm","&sid=",5,"&en=0");b=1;} }
 ```
 
 ### Sensor Server for ET0 computations
