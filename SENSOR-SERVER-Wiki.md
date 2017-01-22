@@ -62,7 +62,7 @@ if(gval("wlev")>800&&b==0){apicom(11,"/cm","&sid=",5,"&en=1&t=3600");b=1;} else 
 
 You need to measure the electrical power produced by the solar panel . 
 It can be done with a simple resistor measuring the voltage drop or with a current sensor like an ACS712ELC .
-![](github.com/pbecchi/SensorServer/QuickCopperExport.jpg)
+![](github.com/pbecchi/SensorServer/blob/master/QuickCopperExport.jpg)
 Configuration input
  Assume that we use the above  small Solar panel and a we measure the voltage drop with a divider 15 ohm and a shunt 15 ohm resistors (make sure to adjust resistor to get 1V full scale reading) connected to A0 . Reading will be done every 60 sec and total current will be recorded, been solarradiation proportional to the current.
 In addition if available Solarradiation is read from a Weather Underground station(logrules line 4). Hourly ET0 is computed from both sources (line 4 and 5). Factor need to be defined for calibration of the solar panel and can be done equating solarradiation coming from WU.
@@ -73,7 +73,7 @@ In addition if available Solarradiation is read from a Weather Underground stati
 - 2 WU api string(up to weather station name), WiFiSSID, WiFiPASSWORD, nDNSmane
 - 3 type=3,,5,name=WUstation,par.descriptions=local_epoch,temp_c,relative_humidity,precip_today_metric,wind_kph
 - 4 //type=3,,2,name=WUstation,par.description=local_epoch,solarradiation
-- 5 type=20,16,1,Sensor,solarradiation
+- 5 type=8,17,1,Sensor,solarradiation
 - 6 type=4,0,3,ET0,fromWU,,total
 
 in my example:
